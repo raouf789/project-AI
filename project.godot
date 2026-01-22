@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Projet_AI"
-run/main_scene="uid://b47cth1xqur34"
+run/main_scene="uid://c5jjsad2bqgae"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 

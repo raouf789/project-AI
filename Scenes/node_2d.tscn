@@ -1,10 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://c5jjsad2bqgae"]
+[gd_scene load_steps=9 format=3 uid="uid://c5jjsad2bqgae"]
 
 [ext_resource type="Texture2D" uid="uid://didn7fottgd8l" path="res://Sprites/platformer_metroidvania asset pack v1.01/tiles and background_foreground (new)/tileset.png" id="1_hh5uf"]
 [ext_resource type="PackedScene" uid="uid://geb12idjnwbx" path="res://Scenes/player.tscn" id="1_j2wod"]
 [ext_resource type="Texture2D" uid="uid://d8ssn0xaedgi" path="res://Sprites/platformer_metroidvania asset pack v1.01/tiles and background_foreground (new)/tileset_32x32(new).png" id="2_6whob"]
 [ext_resource type="Texture2D" uid="uid://dqlj1v55r73ih" path="res://Sprites/Pixel Art Platformer - Village Props v2.3.0/Texture/TX Tileset Ground.png" id="3_u7krg"]
-[ext_resource type="PackedScene" uid="uid://brqwckj08krij" path="res://Scenes/orc.tscn" id="4_6whob"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u7krg"]
 texture = ExtResource("1_hh5uf")
@@ -648,7 +647,7 @@ sources/0 = SubResource("TileSetAtlasSource_u7krg")
 sources/1 = SubResource("TileSetAtlasSource_tx0tn")
 sources/2 = SubResource("TileSetAtlasSource_wjtap")
 
-[node name="game" type="Node2D"]
+[node name="level 1" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
 position = Vector2(70, -94)
@@ -663,9 +662,3 @@ position = Vector2(146, -126)
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(10, -12)
 zoom = Vector2(4, 4)
-
-[node name="orc" parent="." instance=ExtResource("4_6whob")]
-position = Vector2(-46, -96)
-
-[node name="orc2" parent="." instance=ExtResource("4_6whob")]
-position = Vector2(328, -128)
