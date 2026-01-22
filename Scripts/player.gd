@@ -4,7 +4,8 @@ const SPEED = 100.0
 const JUMP_VELOCITY = -270.0
 
 var is_attacking := false
-@onready var Animated_Sprite = $AnimatedSprite2D
+@onready var Animated_Sprite = $joueur
+@onready var orc = $enemie
 
 func _physics_process(delta: float) -> void:
 	# Gravity
@@ -27,9 +28,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Attack_1") and is_on_floor() and not is_attacking:
 		is_attacking = true
 		Animated_Sprite.play("ATTACK_1")
+		orc.play("degat")
 	if Input.is_action_just_pressed("ATTACK_2") and is_on_floor() and not is_attacking:
 		is_attacking = true
-		Animated_Sprite.play("ATTACK_2")
+		Animated_Sprite.play("degat")
+		orc.play("frape")
 	if Input.is_action_just_pressed("ATTACK_3") and is_on_floor() and not is_attacking:
 		is_attacking = true
 		Animated_Sprite.play("ATTACK_3")
@@ -40,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			if direction == 0:
 				Animated_Sprite.play("IDLE")
+				orc.play("IDLE")
 			else:
 				Animated_Sprite.play("RUN")
 
@@ -52,5 +56,5 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	if Animated_Sprite.animation == "ATTACK_1" or Animated_Sprite.animation == "ATTACK_2" or Animated_Sprite.animation == "ATTACK_3" :
+	if Animated_Sprite.animation == "ATTACK_1" or Animated_Sprite.animation == "ATTACK_2" or Animated_Sprite.animation == "ATTACK_3" or Animated_Sprite.animation == "degat" :
 		is_attacking = false
