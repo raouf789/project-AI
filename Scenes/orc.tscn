@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://brqwckj08krij"]
+
+[ext_resource type="Script" uid="uid://5bcc32tam57x" path="res://Scripts/orc.gd" id="1_kapy6"]
+
+[node name="orc" type="CharacterBody2D"]
+position = Vector2(0, 2)
+script = ExtResource("1_kapy6")
+
+[node name="wall" type="RayCast2D" parent="."]
+position = Vector2(10, -9)
+target_position = Vector2(14, 0)
+
+[node name="ground" type="RayCast2D" parent="."]
+position = Vector2(10, -9)
+target_position = Vector2(1, 15)
