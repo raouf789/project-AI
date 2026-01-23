@@ -25,11 +25,11 @@ func _physics_process(delta: float) -> void:
 		Animated_Sprite.flip_h = true
 
 	# Attack: une seule fois à l'appui
-	if Input.is_action_just_pressed("Attack_1") and is_on_floor() and not is_attacking:
+	if Input.is_action_just_pressed("Attack_1") and not is_attacking:
 		is_attacking = true
 		Animated_Sprite.play("ATTACK_1")
 		orc.play("degat")
-	if Input.is_action_just_pressed("ATTACK_2") and is_on_floor() and not is_attacking:
+	if Input.is_action_just_pressed("ATTACK_2") and not is_attacking:
 		is_attacking = true
 		Animated_Sprite.play("degat")
 		orc.play("frape")
@@ -38,14 +38,9 @@ func _physics_process(delta: float) -> void:
 		Animated_Sprite.play("ATTACK_3")
 	# Animations quand on n'attaque pas
 	if not is_attacking:
-		if not is_on_floor():
-			Animated_Sprite.play("jump")
-		else:
 			if direction == 0:
 				Animated_Sprite.play("IDLE")
 				orc.play("IDLE")
-			else:
-				Animated_Sprite.play("RUN")
 
 	# Movement
 	if direction:
